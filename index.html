@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《理解人性》读书报告 · 阿德勒个体心理学的人性观</title>
+<style>
+/* ============================================================
+   莫兰迪色系 · 设计变量
+   ============================================================ */
+:root{
+  /* Morandi palette */
+  --bg:            #f3efe8;   /* 主背景 · 暖米色 */
+  --bg-soft:       #ebe6dc;   /* 次级背景 */
+  --paper:         #fbf8f1;   /* 卡片纸面 */
+  --ink:           #3a3a36;   /* 主文字 · 深墨灰 */
+  --ink-soft:      #5d5b53;   /* 次文字 */
+  --ink-mute:      #8b887d;   /* 弱文字 */
+  --line:          #d9d3c5;   /* 分隔线 */
+  --line-soft:     #e6e0d2;
+
+  --sage:          #b8c1ae;   /* 莫兰迪绿 */
+  --sage-deep:     #8a9580;
+  --rose:          #c8b0a8;   /* 莫兰迪粉灰 */
+  --rose-deep:     #a3897e;
+  --blue:          #a8b5bf;   /* 莫兰迪蓝 */
+  --blue-deep:     #7d8d99;
+  --sand:          #d6c5a8;   /* 莫兰迪沙 */
+  --sand-deep:     #b29f7e;
+  --plum:          #b3a4ad;   /* 莫兰迪紫 */
+  --plum-deep:     #897a83;
+
+  --shadow:        0 1px 2px rgba(60,55,40,.04), 0 6px 18px rgba(60,55,40,.06);
+  --radius:        14px;
+  --radius-sm:     8px;
+
+  --font-serif:    "Source Han Serif SC","Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+  --font-sans:     "Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,system-ui,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-sans);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.85;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* ============================================================
+   阅读进度条
+   ============================================================ */
+#progress-bar{
+  position:fixed;top:0;left:0;height:3px;width:0;
+  background:linear-gradient(90deg,var(--sage-deep),var(--rose-deep));
+  z-index:1000;transition:width .15s ease-out;
+}
+
+/* ============================================================
+   顶部导航
+   ============================================================ */
+nav.topnav{
+  position:sticky;top:0;z-index:900;
+  background:rgba(243,239,232,.92);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topnav-inner{
+  max-width:1180px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;
+}
+.topnav-brand{
+  font-family:var(--font-serif);
+  font-size:17px;font-weight:600;letter-spacing:.04em;
+  color:var(--ink);
+}
+.topnav-brand span{color:var(--sage-deep);font-weight:400}
+.topnav-links{display:flex;gap:6px;flex-wrap:wrap;list-style:none}
+.topnav-links a{
+  display:inline-block;padding:6px 12px;
+  font-size:13.5px;color:var(--ink-soft);
+  text-decoration:none;border-radius:var(--radius-sm);
+  transition:all .25s ease;
+}
+.topnav-links a:hover{background:var(--bg-soft);color:var(--ink)}
+.topnav-links a.active{background:var(--sage);color:#fff}
+.menu-toggle{display:none;background:none;border:none;font-size:22px;cursor:pointer;color:var(--ink)}
+
+/* ============================================================
+   侧边目录
+   ============================================================ */
+aside.sidebar{
+  position:fixed;top:96px;right:24px;z-index:800;
+  width:200px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px 16px;
+  box-shadow:var(--shadow);
+  font-size:13px;
+  opacity:0;
+  transform:translateY(-8px);
+  pointer-events:none;
+  transition:opacity .4s ease, transform .4s ease;
+}
+aside.sidebar.visible{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+.sidebar-title{
+  font-family:var(--font-serif);
+  font-size:13px;color:var(--ink-mute);
+  letter-spacing:.18em;margin-bottom:10px;
+  padding-bottom:8px;border-bottom:1px solid var(--line-soft);
+}
+.sidebar-list{list-style:none}
+.sidebar-list li{margin:3px 0}
+.sidebar-list a{
+  display:block;padding:5px 8px;
+  color:var(--ink-soft);text-decoration:none;
+  border-left:2px solid transparent;
+  border-radius:0 6px 6px 0;
+  transition:all .25s ease;
+  line-height:1.5;
+}
+.sidebar-list a:hover{background:var(--bg-soft);color:var(--ink);border-left-color:var(--sage)}
+.sidebar-list a.active{background:var(--bg-soft);color:var(--sage-deep);border-left-color:var(--sage-deep);font-weight:600}
+
+/* ============================================================
+   主容器
+   ============================================================ */
+main{
+  max-width:860px;
+  margin:0 auto;
+  padding:0 28px 80px;
+}
+
+/* ============================================================
+   章节通用
+   ============================================================ */
+section.chapter{
+  padding:64px 0 24px;
+  scroll-margin-top:80px;
+}
+.chapter-tag{
+  display:inline-block;
+  font-family:var(--font-serif);
+  font-size:12.5px;letter-spacing:.32em;
+  color:var(--ink-mute);
+  padding:3px 0;margin-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+h1,h2,h3,h4{
+  font-family:var(--font-serif);
+  color:var(--ink);font-weight:600;
+  line-height:1.4;
+}
+h2.chapter-title{
+  font-size:30px;letter-spacing:.02em;
+  margin-bottom:8px;
+}
+.chapter-lede{
+  color:var(--ink-soft);font-size:15px;
+  margin-bottom:28px;font-style:italic;
+  padding-left:14px;border-left:3px solid var(--sage);
+}
+h3{font-size:20px;margin:32px 0 14px;color:var(--ink)}
+h4{font-size:16px;margin:18px 0 10px;color:var(--ink-soft)}
+
+p{margin:12px 0;color:var(--ink);text-align:justify}
+ul,ol{margin:10px 0 14px 22px;color:var(--ink)}
+li{margin:5px 0}
+strong{color:var(--ink);font-weight:600}
+em{color:var(--rose-deep);font-style:normal;border-bottom:1px dashed var(--rose);padding-bottom:1px}
+
+/* ============================================================
+   封面
+   ============================================================ */
+.hero{
+  position:relative;
+  padding:120px 28px 100px;
+  text-align:center;
+  background:
+    radial-gradient(circle at 20% 30%,rgba(184,193,174,.35),transparent 50%),
+    radial-gradient(circle at 80% 70%,rgba(200,176,168,.28),transparent 55%),
+    var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.hero-ornament{
+  font-family:var(--font-serif);
+  font-size:13px;letter-spacing:.55em;
+  color:var(--ink-mute);margin-bottom:30px;
+}
+.hero h1{
+  font-size:clamp(36px,5.6vw,56px);
+  font-weight:600;letter-spacing:.04em;
+  color:var(--ink);
+  margin-bottom:18px;
+}
+.hero h1 .punct{color:var(--sage-deep);font-weight:300}
+.hero-sub{
+  font-family:var(--font-serif);
+  font-size:clamp(15px,1.8vw,18px);
+  color:var(--ink-soft);
+  letter-spacing:.18em;
+  margin-bottom:36px;
+}
+.hero-divider{
+  width:60px;height:1px;
+  background:var(--ink-mute);
+  margin:0 auto 36px;
+}
+.hero-intro{
+  max-width:580px;margin:0 auto;
+  font-size:15.5px;color:var(--ink-soft);
+  line-height:2;text-align:justify;
+}
+.hero-meta{
+  margin-top:48px;
+  display:flex;justify-content:center;gap:36px;
+  flex-wrap:wrap;
+  font-size:13px;color:var(--ink-mute);
+  letter-spacing:.1em;
+}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+.hero-meta i{
+  display:inline-block;width:5px;height:5px;
+  border-radius:50%;background:var(--sage);
+  font-style:normal;
+}
+
+/* ============================================================
+   折叠卡片
+   ============================================================ */
+.collapsible{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  margin:18px 0;
+  overflow:hidden;
+  transition:box-shadow .3s ease;
+}
+.collapsible:hover{box-shadow:var(--shadow)}
+.collapsible-header{
+  padding:18px 22px;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--font-serif);
+  font-size:17px;font-weight:600;
+  color:var(--ink);
+  user-select:none;
+  transition:background .25s ease;
+}
+.collapsible-header:hover{background:var(--bg-soft)}
+.collapsible-icon{
+  font-size:14px;color:var(--ink-mute);
+  transition:transform .3s ease;
+  font-weight:300;
+}
+.collapsible.open .collapsible-icon{transform:rotate(180deg)}
+.collapsible-body{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s ease, padding .4s ease;
+  padding:0 22px;
+}
+.collapsible.open .collapsible-body{
+  max-height:6000px;
+  padding:4px 22px 22px;
+  border-top:1px solid var(--line-soft);
+}
+
+/* ============================================================
+   概念卡片
+   ============================================================ */
+.concept-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:14px;margin:18px 0;
+}
+.concept-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px 18px 16px;
+  transition:all .3s ease;
+  position:relative;
+}
+.concept-card:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--shadow);
+  border-color:var(--sage);
+}
+.concept-card .num{
+  font-family:var(--font-serif);
+  font-size:11px;letter-spacing:.3em;
+  color:var(--ink-mute);
+  margin-bottom:6px;
+}
+.concept-card h4{
+  font-size:16.5px;margin:0 0 8px;
+  color:var(--ink);
+}
+.concept-card p{
+  font-size:14px;color:var(--ink-soft);
+  line-height:1.7;text-align:left;
+  margin:0;
+}
+.concept-card[data-tone="sage"]{border-top:3px solid var(--sage)}
+.concept-card[data-tone="rose"]{border-top:3px solid var(--rose)}
+.concept-card[data-tone="blue"]{border-top:3px solid var(--blue)}
+.concept-card[data-tone="sand"]{border-top:3px solid var(--sand)}
+.concept-card[data-tone="plum"]{border-top:3px solid var(--plum)}
+
+/* ============================================================
+   关键词（可点击）
+   ============================================================ */
+.keyword{
+  display:inline-block;
+  background:var(--bg-soft);
+  border-bottom:1px dashed var(--sage-deep);
+  padding:0 4px;
+  cursor:pointer;
+  border-radius:3px;
+  color:var(--sage-deep);
+  font-weight:500;
+  transition:all .2s ease;
+}
+.keyword:hover{background:var(--sage);color:#fff;border-bottom-color:transparent}
+
+/* ============================================================
+   关键词解释 · 弹层
+   ============================================================ */
+.modal-mask{
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(58,58,54,.45);
+  z-index:1100;
+  align-items:center;justify-content:center;
+  padding:24px;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:var(--paper);
+  border-radius:var(--radius);
+  max-width:480px;width:100%;
+  padding:32px 30px 26px;
+  box-shadow:0 20px 60px rgba(0,0,0,.18);
+  position:relative;
+  animation:fadeUp .3s ease;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.modal-close{
+  position:absolute;top:14px;right:18px;
+  background:none;border:none;font-size:22px;
+  color:var(--ink-mute);cursor:pointer;
+  line-height:1;
+}
+.modal-close:hover{color:var(--ink)}
+.modal-tag{
+  font-size:11px;letter-spacing:.3em;
+  color:var(--sage-deep);
+  margin-bottom:6px;
+}
+.modal h3{
+  font-size:22px;margin:0 0 14px;
+  color:var(--ink);
+}
+.modal p{
+  font-size:14.5px;color:var(--ink-soft);
+  line-height:1.85;
+}
+
+/* ============================================================
+   对比表格
+   ============================================================ */
+.table-wrap{
+  margin:20px 0;
+  overflow-x:auto;
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+  background:var(--paper);
+  box-shadow:var(--shadow);
+}
+table{
+  width:100%;border-collapse:collapse;
+  font-size:14px;min-width:680px;
+}
+thead th{
+  background:var(--bg-soft);
+  padding:14px 14px;
+  text-align:left;
+  font-family:var(--font-serif);
+  font-weight:600;color:var(--ink);
+  border-bottom:2px solid var(--line);
+  font-size:14.5px;
+}
+thead th:first-child{
+  width:140px;
+  background:var(--sand);
+  color:#fff;
+}
+thead th.col-adler{background:var(--sage-deep);color:#fff}
+thead th.col-freud{background:var(--rose-deep);color:#fff}
+thead th.col-jung{background:var(--blue-deep);color:#fff}
+tbody td{
+  padding:14px 14px;
+  vertical-align:top;
+  border-bottom:1px solid var(--line-soft);
+  color:var(--ink-soft);
+  line-height:1.7;
+}
+tbody td:first-child{
+  font-weight:600;color:var(--ink);
+  background:var(--bg-soft);
+  font-family:var(--font-serif);
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(184,193,174,.08)}
+tbody tr:hover td:first-child{background:var(--bg)}
+
+/* ============================================================
+   双栏对照（理解人性 vs 被讨厌的勇气）
+   ============================================================ */
+.compare-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;margin:22px 0;
+}
+.compare-col{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 22px 20px;
+  transition:transform .3s ease;
+}
+.compare-col:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.compare-col.left{border-top:3px solid var(--sage-deep)}
+.compare-col.right{border-top:3px solid var(--plum-deep)}
+.compare-col h4{
+  font-family:var(--font-serif);
+  font-size:16px;margin:0 0 4px;
+  color:var(--ink);
+}
+.compare-col .meta{
+  font-size:12px;color:var(--ink-mute);
+  letter-spacing:.1em;margin-bottom:12px;
+  padding-bottom:10px;border-bottom:1px solid var(--line-soft);
+}
+.compare-col ul{margin:0;padding-left:20px;font-size:14px}
+.compare-col li{color:var(--ink-soft);line-height:1.7}
+
+/* ============================================================
+   时间线
+   ============================================================ */
+.timeline{
+  position:relative;
+  margin:22px 0;
+  padding-left:28px;
+}
+.timeline::before{
+  content:'';position:absolute;
+  left:8px;top:6px;bottom:6px;
+  width:1px;background:var(--line);
+}
+.timeline-item{
+  position:relative;
+  margin-bottom:18px;
+  padding-bottom:4px;
+}
+.timeline-item::before{
+  content:'';position:absolute;
+  left:-24px;top:8px;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--paper);
+  border:2px solid var(--sage-deep);
+}
+.timeline-year{
+  font-family:var(--font-serif);
+  font-weight:600;color:var(--sage-deep);
+  font-size:14px;letter-spacing:.05em;
+  margin-bottom:2px;
+}
+.timeline-content{
+  color:var(--ink-soft);
+  font-size:14.5px;line-height:1.75;
+}
+
+/* ============================================================
+   引述块
+   ============================================================ */
+blockquote{
+  margin:20px 0;
+  padding:18px 22px;
+  background:var(--bg-soft);
+  border-left:3px solid var(--sage-deep);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  font-family:var(--font-serif);
+  font-style:italic;
+  color:var(--ink-soft);
+  font-size:15px;line-height:1.85;
+}
+blockquote .src{
+  display:block;
+  margin-top:10px;
+  font-size:13px;
+  font-style:normal;
+  color:var(--ink-mute);
+  text-align:right;
+}
+
+/* ============================================================
+   提示框
+   ============================================================ */
+.callout{
+  background:linear-gradient(135deg,rgba(184,193,174,.18),rgba(200,176,168,.12));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px 22px;
+  margin:22px 0;
+}
+.callout .label{
+  font-family:var(--font-serif);
+  font-size:12px;letter-spacing:.3em;
+  color:var(--sage-deep);
+  margin-bottom:8px;
+}
+.callout p{margin:6px 0;font-size:14.5px;color:var(--ink-soft)}
+
+/* ============================================================
+   思维导图样式 · 树状结构
+   ============================================================ */
+.mindmap{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:24px 28px;
+  margin:22px 0;
+  font-size:14.5px;
+}
+.mindmap-root{
+  font-family:var(--font-serif);
+  font-size:16px;font-weight:600;
+  color:var(--sage-deep);
+  margin-bottom:14px;
+  padding-left:0;
+}
+.mindmap ul{
+  list-style:none;margin:0;padding-left:0;
+}
+.mindmap li{
+  position:relative;
+  padding:5px 0 5px 22px;
+  margin:0;
+  border-left:1px dashed var(--line);
+  margin-left:8px;
+}
+.mindmap li::before{
+  content:'';position:absolute;
+  left:0;top:14px;
+  width:14px;height:1px;
+  background:var(--line);
+}
+.mindmap li > span.branch{
+  font-family:var(--font-serif);
+  font-weight:600;color:var(--ink);
+}
+.mindmap li > span.leaf{
+  color:var(--ink-soft);
+  font-size:14px;
+}
+
+/* ============================================================
+   结语区
+   ============================================================ */
+.epilogue{
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg-soft) 100%);
+  padding:60px 32px;
+  margin-top:48px;
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+  text-align:center;
+}
+.epilogue h2{font-size:26px;margin-bottom:14px}
+.epilogue blockquote{
+  background:transparent;border-left:none;
+  padding:18px 0;text-align:center;
+  font-size:18px;color:var(--ink);
+  max-width:560px;margin:0 auto;
+}
+.epilogue blockquote::before{content:'「';color:var(--sage-deep);font-size:24px}
+.epilogue blockquote::after{content:'」';color:var(--sage-deep);font-size:24px}
+
+/* ============================================================
+   参考文献
+   ============================================================ */
+.refs{
+  font-size:13.5px;color:var(--ink-soft);
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 26px;
+}
+.refs ol{margin-left:18px}
+.refs li{margin:8px 0;line-height:1.65}
+
+/* 页脚 */
+footer{
+  text-align:center;
+  padding:40px 28px 50px;
+  font-size:12.5px;
+  color:var(--ink-mute);
+  letter-spacing:.15em;
+  border-top:1px solid var(--line);
+  margin-top:40px;
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width:1280px){
+  aside.sidebar{display:none}
+}
+@media (max-width:760px){
+  .topnav-links{
+    display:none;
+    position:absolute;top:100%;left:0;right:0;
+    background:var(--paper);
+    flex-direction:column;
+    padding:12px;
+    border-bottom:1px solid var(--line);
+  }
+  .topnav-links.open{display:flex}
+  .topnav-links a{padding:10px 14px}
+  .menu-toggle{display:block}
+  main{padding:0 18px 60px}
+  .hero{padding:80px 22px 70px}
+  .compare-grid{grid-template-columns:1fr}
+  .concept-grid{grid-template-columns:1fr}
+  h2.chapter-title{font-size:24px}
+  .hero-meta{gap:16px;font-size:12px}
+  section.chapter{padding:48px 0 16px}
+}
+@media (max-width:480px){
+  body{font-size:15px}
+  .collapsible-header{padding:14px 16px;font-size:15.5px}
+  .collapsible.open .collapsible-body{padding:4px 16px 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- 阅读进度条 -->
+<div id="progress-bar"></div>
+
+<!-- 顶部导航 -->
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="topnav-brand">理解人性 <span>·</span> 读书报告</div>
+    <button class="menu-toggle" aria-label="菜单">≡</button>
+    <ul class="topnav-links" id="navLinks">
+      <li><a href="#hero">封面</a></li>
+      <li><a href="#bg">作者与背景</a></li>
+      <li><a href="#theory">核心理论</a></li>
+      <li><a href="#compare">三家比较</a></li>
+      <li><a href="#frame">本书框架</a></li>
+      <li><a href="#insight">核心观点</a></li>
+      <li><a href="#kishimi">互文分析</a></li>
+      <li><a href="#reflect">当代反思</a></li>
+      <li><a href="#refs">延伸阅读</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- 侧边目录 -->
+<aside class="sidebar">
+  <div class="sidebar-title">目 录</div>
+  <ul class="sidebar-list" id="sidebarList">
+    <li><a href="#hero">序 · 封面</a></li>
+    <li><a href="#bg">一 · 作者与背景</a></li>
+    <li><a href="#theory">二 · 核心理论体系</a></li>
+    <li><a href="#compare">三 · 阿德勒·弗洛伊德·荣格</a></li>
+    <li><a href="#frame">四 · 《理解人性》框架</a></li>
+    <li><a href="#insight">五 · 核心观点提炼</a></li>
+    <li><a href="#kishimi">六 · 与《被讨厌的勇气》</a></li>
+    <li><a href="#reflect">七 · 当代启示与反思</a></li>
+    <li><a href="#epilogue">八 · 结语</a></li>
+    <li><a href="#refs">延伸阅读</a></li>
+  </ul>
+</aside>
+
+<!-- 封面 -->
+<header class="hero" id="hero">
+  <div class="hero-ornament">A L F R E D &nbsp;&nbsp; A D L E R &nbsp;&nbsp; · &nbsp;&nbsp; 1 9 2 7</div>
+  <h1>理 解 人 性 <span class="punct">·</span></h1>
+  <div class="hero-sub">阿德勒 · 个体心理学的人性观</div>
+  <div class="hero-divider"></div>
+  <p class="hero-intro">
+    一百年前的维也纳冬夜,阿德勒走进人民学院的大讲堂,把心理学讲给鞋匠、教师、母亲与失业青年听。
+    他相信:理解一个人的方式,不是去剖开他的潜意识,而是看他如何理解自己、如何走向他人。
+    本报告围绕《理解人性》这本"写给普通人的心理学",梳理阿德勒的人性观、与弗洛伊德及荣格的根本分歧,
+    并将其与今日畅销的《被讨厌的勇气》互相映照,试图回答:在原子化的当代,我们为何仍需要阿德勒。
+  </p>
+  <div class="hero-meta">
+    <span><i></i>读书报告</span>
+    <span><i></i>个体心理学</span>
+    <span><i></i>1927 · 维也纳</span>
+    <span><i></i>约 12,000 字</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ====================== 一 · 作者与成书背景 ====================== -->
+<section class="chapter" id="bg">
+  <div class="chapter-tag">P A R T &nbsp; 0 1</div>
+  <h2 class="chapter-title">作者生平 · 成书背景</h2>
+  <p class="chapter-lede">理解一本书,先理解写下它的人;理解阿德勒,先理解他出生的那个维也纳。</p>
+
+  <div class="collapsible open">
+    <div class="collapsible-header">
+      <span>1.1 出身与童年 · 一个"被疾病塑造"的少年</span>
+      <span class="collapsible-icon">▼</span>
+    </div>
+    <div class="collapsible-body">
+      <p>阿尔弗雷德·阿德勒(Alfred Adler,1870—1937)出生于维也纳近郊鲁道夫斯海姆(Rudolfsheim)一个犹太裔谷物商家庭,在七个孩子中排行第二。这是一个看似普通的中产家庭,却为他后来的"<span class="keyword" data-key="birth-order">出生顺序</span>"理论提供了最初的实验现场——他从小生活在一位被父母偏爱的、表现优秀的兄长的阴影下,这种"次子的奋起"几乎贯穿了他一生的智识姿态。</p>
+      <p>他的童年同样被疾病塑造。年幼时罹患佝偻病使他迟迟才能走路;五岁那年又险些死于肺炎,在病榻上他第一次萌生了"成为医生"的念头。这些经历让他亲身体会到:身体的虚弱不是命运的判决,而是要被克服的起点。日后他用一个术语凝固了这段经验——<span class="keyword" data-key="organ-inferiority">器官劣势(器官自卑)</span>。</p>
+      <p>有趣的是,弗洛伊德长他14岁,两人都在同一座维也纳的犹太知识圈中长大。但与终日埋首书斋的弗洛伊德不同,阿德勒少年时即在街头巷尾与各阶层的孩子玩耍,这种"街道的社会感"成为他理论中"<span class="keyword" data-key="social-interest">社会兴趣</span>"概念的最早温床。</p>
+    </div>
+  </div>
+
+  <div class="collapsible">
+    <div class="collapsible-header">
+      <span>1.2 求学与早期医学实践</span>
+      <span class="collapsible-icon">▼</span>
+    </div>
+    <div class="collapsible-body">
+      <p>1888年阿德勒进入维也纳大学医学院,1895年获医学博士学位,最初从事眼科,随后转向全科医学。他把诊所开在维也纳的普拉特(Prater)游乐园附近——那是马戏团演员、杂技人和工匠聚居的区域。这一选址几乎是一份隐喻性的宣言:他要研究的不是沙发上的资产阶级病人,而是用身体谋生、必须不断克服自身局限的劳动者。</p>
+      <p>1898年,他出版了第一部著作《<em>裁缝业的健康手册</em>》(Gesundheitsbuch für das Schneidergewerbe),关注的是行业病、贫困与公共卫生的关系。这种<strong>把心理放回社会身体之中</strong>的姿态,贯穿了他此后所有的工作。从这里就能看出:他从一开始就不是一位躲在诊室里的精神分析师,而是一位社会医学的实践者。</p>
+    </div>
+  </div>
+
+  <div class="collapsible">
+    <div class="collapsible-header">
+      <span>1.3 与弗洛伊德的相遇与分裂(1902—1911)</span>
+      <span class="collapsible-icon">▼</span>
+    </div>
+    <div class="collapsible-body">
+      <p>1902年,阿德勒接到一封简短的明信片邀请——弗洛伊德邀请他参加在自家公寓召开的"周三心理学会"。他与弗洛伊德、施泰克尔(Stekel)、卡哈内(Kahane)四人构成了精神分析最早的核心圈。需要澄清一个流行的误解:<strong>阿德勒从未是弗洛伊德的"学生"</strong>——他参与时已是35岁的执业医师,有自己的理论体系,只是被弗洛伊德的临床洞察所吸引。</p>
+      <p>1910年,阿德勒被推举为维也纳精神分析学会的首任主席,并担任学会期刊《精神分析中央杂志》的共同主编。然而,蜜月期短暂。阿德勒很快开始公开批评弗洛伊德的<em>泛性论</em>——他在《<em>器官自卑及其心理补偿研究</em>》(1907)与一系列1910—1911年的报告中,主张:</p>
+      <ul>
+        <li>驱动人的不是性本能,而是<strong>对优越的追求</strong>与<strong>对自卑的补偿</strong>;</li>
+        <li>神经症的根源不在被压抑的童年情欲,而在<strong>面对生活任务时的勇气不足</strong>;</li>
+        <li>人首先是<strong>社会性</strong>的存在,而非生物性欲望的容器。</li>
+      </ul>
+      <p>1911年2月至4月,在数次激烈的辩论之后,阿德勒辞去主席职务并退出学会;同年6月,他与几位同道一起创立了"自由精神分析研究协会",1912年改名为<strong>"个体心理学协会"</strong>(Verein für Individualpsychologie)——"<em>Individual</em>"在这里取的是其拉丁词源的本意:"<em>不可分割的整体</em>",而非中文"个体"暗示的"独立的个人"。这是一个常被忽略的关键。</p>
+      <blockquote>
+        与弗洛伊德的分裂不是意气之争,而是<strong>对人性两种根本想象的分流</strong>:一边是"被欲望与过去决定的人",一边是"为目标与社会而奋斗的人"。
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="collapsible">
+    <div class="collapsible-header">
+      <span>1.4 个体心理学的形成与《理解人性》的诞生</span>
+      <span class="collapsible-icon">▼</span>
+    </div>
+    <div class="collapsible-body">
+      <p>第一次世界大战期间,阿德勒以军医身份服役于神经精神病院,日复一日面对被战壕摧毁的青年——这段经历几乎重塑了他对人性的看法。他越来越确信:让人崩溃或挺立的,不是本能的强弱,而是是否拥有"<span class="keyword" data-key="social-interest">共同体感觉</span>"。1918年战争结束,他把这一理念变成了一项社会工程。</p>
+      <p>1920年代,阿德勒与维也纳市政当局合作,在公立学校系统内建立了 <strong>30多个儿童指导诊所</strong>(Erziehungsberatungsstellen),开创了一种至今仍少见的"<em>公开咨询</em>"模式——心理学家、教师、家长在听众面前共同讨论一个孩子的问题。这是把诊室拆掉、让心理学走进社会的最直接尝试。</p>
+      <p>正是在这一时期,他每周在维也纳<strong>人民学院(Volksheim/People's Institute)</strong>的大礼堂开设系列讲座,听众数百人,涵盖各年龄、各职业。这一年的讲座,在助手的整理下于<strong>1927年</strong>结集出版,德文原名《<em>Menschenkenntnis</em>》(直译为"对人的认识"),英译本同年问世为 <em>Understanding Human Nature</em>。</p>
+
+      <div class="callout">
+        <div class="label">关于成书</div>
+        <p>《理解人性》并非一部为同行写的学术专著,而是<strong>面向普通公众的心理学课</strong>。它的目标读者是教师、父母、社会工作者乃至任何想要"看懂自己也看懂他人"的人。</p>
+        <p>正是这种面向"日常人性"的写作姿态,让本书在阿德勒思想体系中占据特殊位置:它是阿德勒思想最系统、最易读、最具公共性的"<em>对外宣言</em>"——一面是理论的成熟整合,一面是把心理学当作公共生活技艺(<em>technique of living</em>)的实践提议。</p>
+      </div>
+
+      <h4>本书的现实关怀</h4>
+      <ul>
+        <li><strong>战后维也纳的社会创伤</strong>——奥匈帝国解体、贫困蔓延、青年迷茫,人们需要一种<em>普惠的、可学习的</em>心理学;</li>
+        <li><strong>对精英化精神分析的反动</strong>——把心理学从沙发上请到课堂里;</li>
+        <li><strong>对教育与家庭的介入</strong>——阿德勒坚信"防胜于治",改变孩子比治愈成人更有效。</li>
+      </ul>
+
+      <h4>1937年的伦敦街头</h4>
+      <p>1934年,纳粹德国与奥地利政治形势恶化,阿德勒迁居美国,在长岛医学院任教。1937年5月28日,他在赴英国阿伯丁巡讲途中突发心脏病,猝死于街头,享年67岁。他没有看到第二次世界大战,也没有看到他所创立的儿童指导网络在战火中被全部摧毁。</p>
+    </div>
+  </div>
+
+  <h3>生平时间线</h3>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">1870</div>
+      <div class="timeline-content">出生于维也纳鲁道夫斯海姆,排行第二。童年体弱多病,五岁罹患重症肺炎。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1895</div>
+      <div class="timeline-content">维也纳大学医学博士。早期开业地点选在工匠与杂技人聚居区。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1902</div>
+      <div class="timeline-content">受邀加入弗洛伊德"周三心理学会",成为最早四人核心圈成员之一。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1907</div>
+      <div class="timeline-content">出版《器官自卑及其心理补偿研究》,确立"补偿"概念雏形。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1910 — 1911</div>
+      <div class="timeline-content">出任维也纳精神分析学会首任主席;次年因分歧辞职,创立自由精神分析研究协会。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1912</div>
+      <div class="timeline-content">学会更名为"个体心理学协会";出版《<em>神经质性格</em>》,系统阐述新理论。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1914 — 1918</div>
+      <div class="timeline-content">战争中担任军医,目睹创伤神经症,转向"社会兴趣"研究。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1920s</div>
+      <div class="timeline-content">与维也纳市合作建立公立学校儿童指导网络,开创公开咨询模式。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1927</div>
+      <div class="timeline-content"><strong>《理解人性》</strong>出版,基于人民学院一年系列讲座。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1934 — 1937</div>
+      <div class="timeline-content">迁居美国;1937年于阿伯丁巡讲途中猝逝。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 二 · 核心理论体系 ====================== -->
+<section class="chapter" id="theory">
+  <div class="chapter-tag">P A R T &nbsp; 0 2</div>
+  <h2 class="chapter-title">阿德勒理论核心体系</h2>
+  <p class="chapter-lede">个体心理学不是一组互相独立的概念,而是一组互相牵引的命题,共同回答同一个问题:人为什么是这样的人。</p>
+
+  <h3>2.1 基本立场:整体的、目的的、社会的</h3>
+  <p>阿德勒为他的学派选择"个体(<em>Individual</em>)"这个名字,正是为了强调"<strong>不可分割</strong>"。这一基本立场可以浓缩为三个关键词:</p>
+  <div class="concept-grid">
+    <div class="concept-card" data-tone="sage">
+      <div class="num">0 1 / I N D I V I S I B L E</div>
+      <h4>整体论</h4>
+      <p>人不能被拆成本能、自我、超我等部件。每一个行为、梦境、症状,都必须放回这个完整的人当中才有意义。</p>
+    </div>
+    <div class="concept-card" data-tone="rose">
+      <div class="num">0 2 / T E L E O L O G Y</div>
+      <h4>目的论</h4>
+      <p>人是<em>朝向目标</em>的存在。问题不是"你过去经历了什么",而是"你正在<em>为了什么</em>而这样做"。</p>
+    </div>
+    <div class="concept-card" data-tone="blue">
+      <div class="num">0 3 / S O C I A L</div>
+      <h4>社会嵌入</h4>
+      <p>人首先生活在与他人的关系中。所有心理问题,本质上都是<em>社会问题</em>——是与他人共在的方式出了状况。</p>
+    </div>
+  </div>
+
+  <h3>2.2 自卑感与自卑情结:一切发展的起点</h3>
+  <p>阿德勒最常被引用、也最常被简化的概念,就是"<span class="keyword" data-key="inferiority">自卑感</span>"。需要把两个层次分开:</p>
+  <ul>
+    <li><strong>自卑感(Minderwertigkeitsgefühl)</strong>——这是<em>普遍的、健康的、必要的</em>。每一个人来到世界时都是无助的婴儿,被强大的成人世界包围,这种"自己不如周围"的感受,是一切学习、奋斗与文明的<em>动力源</em>。</li>
+    <li><strong>自卑情结(Minderwertigkeitskomplex)</strong>——这是<em>病态的</em>。当一个人不敢直接面对生活任务,转而用"我做不到,因为我太……"来回避现实时,自卑感就凝固成了情结,成为放弃的借口。</li>
+  </ul>
+  <blockquote>
+    "人之所以努力,是因为他感到不足;人之所以神经质,是因为他害怕去试。"
+  </blockquote>
+  <p>更隐蔽的是<span class="keyword" data-key="superiority-complex">优越情结</span>——它常常是自卑情结的<em>反面伪装</em>:不敢面对真实任务的人,转而通过贬低他人、夸大成就、独断专行来维持虚假的高度。在阿德勒看来,自负与自卑是<em>同一枚硬币</em>。</p>
+
+  <h3>2.3 追求优越与补偿</h3>
+  <p>"追求优越"(Streben nach Überlegenheit)在阿德勒晚期作品中,逐步从早期带有强烈"权力意志"色彩的表述,转化为更柔和的"<strong>追求完善 / 追求向上</strong>(striving for perfection)"。它指的是每一个生命对"<em>从负到正、从下到上</em>"的本能驱动。这一驱动通过<strong>补偿</strong>实现——而补偿,可能走向健康,也可能走向病态:</p>
+  <div class="concept-grid">
+    <div class="concept-card" data-tone="sage">
+      <div class="num">健 · 康</div>
+      <h4>正向补偿</h4>
+      <p>承认局限 → 锻炼能力 → 在<em>对他人有用的方向</em>上获得真实的成就感。如听障的贝多芬之于作曲。</p>
+    </div>
+    <div class="concept-card" data-tone="rose">
+      <div class="num">过 · 度</div>
+      <h4>过度补偿</h4>
+      <p>用极端的方式掩盖弱点,内心却始终被弱点定义。表现为完美主义、控制欲或暴力。</p>
+    </div>
+    <div class="concept-card" data-tone="plum">
+      <div class="num">退 · 缩</div>
+      <h4>负向补偿</h4>
+      <p>用症状、抱怨或<em>"我做不到"</em>的姿态,把自卑变成豁免社会任务的证书。即神经症的逻辑。</p>
+    </div>
+  </div>
+
+  <h3>2.4 生活风格:一个人的"心灵指纹"</h3>
+  <p><span class="keyword" data-key="style-of-life">生活风格(Lebensstil / style of life)</span>是阿德勒中后期的核心整合性概念——它指一个人在大约<em>4—6岁</em>之间,基于早年家庭经验与对自身位置的<em>主观解释</em>,逐步形成的一套独特的、统一的、用以应对生活的"<strong>心灵地图</strong>"。</p>
+  <p>它包含三个要素:</p>
+  <ul>
+    <li><strong>对自我的认知</strong>("我是谁、我有多大力量")</li>
+    <li><strong>对世界的认知</strong>("世界是危险的还是友好的")</li>
+    <li><strong>虚构的最终目的(<em>fictional final goal</em>)</strong>——一个并非真实存在、但被当作真实的目标(如"我必须永远被爱""我必须永远赢"),它像北极星一样,无声地校准人一生的航向。</li>
+  </ul>
+  <p>所有看似零散的行为——选择什么伴侣、回避什么任务、做什么梦——一旦放回生活风格里,都会显出令人吃惊的<strong>内在一致性</strong>。</p>
+
+  <h3>2.5 社会兴趣:个体心理学的伦理顶点</h3>
+  <p>如果说"自卑—优越"是个体心理学的<em>动力学</em>,那么"<span class="keyword" data-key="social-interest">社会兴趣</span>"(Gemeinschaftsgefühl,常译作"<strong>共同体感觉</strong>")就是它的<em>伦理学</em>。它不是一种道德要求,而是阿德勒判断<strong>心理是否健康</strong>的核心标尺:</p>
+  <blockquote>
+    "我们只在<em>社会兴趣被压抑</em>的人身上,看到神经症、精神病、自杀、犯罪与酗酒。"
+    <span class="src">—— 阿德勒《理解人性》</span>
+  </blockquote>
+  <p>共同体感觉包含三层:</p>
+  <ul>
+    <li><strong>归属感</strong>——"我是这个共同体的一员";</li>
+    <li><strong>共情能力</strong>——"用他者的眼睛看,用他者的耳朵听";</li>
+    <li><strong>贡献意愿</strong>——"我的行动应当为他人的福祉而有用"。</li>
+  </ul>
+  <p>需要注意:阿德勒所说的"共同体"不仅是家庭、国家,而是一个不断扩展的概念——直至包括<em>全人类乃至宇宙</em>。这一近乎理想主义的表述,常被批评为过于宽泛,但也正是它使阿德勒心理学避免了沦为狭隘的群体主义。</p>
+
+  <h3>2.6 早期记忆与家庭排行:解读生活风格的两把钥匙</h3>
+  <p>阿德勒提出两条进入一个人"生活风格"的实用通道:</p>
+  <div class="concept-grid">
+    <div class="concept-card" data-tone="sand">
+      <div class="num">钥 匙 一</div>
+      <h4>早期记忆(Early Recollections)</h4>
+      <p>一个人从童年挑选并保留下来的<em>第一段记忆</em>,几乎从不偶然。它像浓缩了的人生宣言,折射出他对自我、世界与他人的根本预设。</p>
+    </div>
+    <div class="concept-card" data-tone="sand">
+      <div class="num">钥 匙 二</div>
+      <h4>家庭星座(Family Constellation)</h4>
+      <p>独生子、长子、次子、中间子、幺子——出生顺序<em>本身</em>不决定人格,真正起作用的是孩子<em>如何主观地解释</em>自己在家庭中的位置。</p>
+    </div>
+  </div>
+  <p>关键在于:阿德勒并不把这些当作"诊断标签"。他反复提醒,出生顺序提供的是<em>典型情境</em>,而每个孩子的具体反应,取决于他自己赋予这一情境的<strong>意义</strong>。这一立场,使他与决定论式的精神分析保持了根本距离。</p>
+
+  <h3>2.7 三大生活任务:阿德勒为人性立的"三个考场"</h3>
+  <p>在《理解人性》及其后期讲稿中,阿德勒反复指出:每个人在一生中都不可回避地面对<strong>三大生活任务</strong>。一个人的心理健康程度,几乎可以由他在这三个考场中的表现来度量:</p>
+  <div class="concept-grid">
+    <div class="concept-card" data-tone="sage">
+      <div class="num">任 务 一</div>
+      <h4>职业(Work)</h4>
+      <p>如何在<em>劳动分工</em>中找到自己的位置,通过有用的工作与他人相连。</p>
+    </div>
+    <div class="concept-card" data-tone="rose">
+      <div class="num">任 务 二</div>
+      <h4>友谊与社交(Friendship)</h4>
+      <p>如何作为<em>平等的同伴</em>与他人建立非功利的连接。</p>
+    </div>
+    <div class="concept-card" data-tone="plum">
+      <div class="num">任 务 三</div>
+      <h4>爱与婚姻(Love)</h4>
+      <p>如何在最深的亲密关系中以<em>合作</em>而非占有的姿态共处。</p>
+    </div>
+  </div>
+  <p>这三大任务的共同特征是:它们都<strong>无法独自完成</strong>。它们的本质都是"<em>与他人合作</em>"。所以神经症在阿德勒那里,可以被简洁地定义为——<em>以一切方式逃避三大生活任务的努力</em>。</p>
+
+  <h3>2.8 概念结构图</h3>
+  <div class="mindmap">
+    <div class="mindmap-root">个 体 心 理 学 · 概 念 结 构</div>
+    <ul>
+      <li>
+        <span class="branch">基本立场</span>
+        <ul>
+          <li><span class="leaf">整体论 · 不可分割的人</span></li>
+          <li><span class="leaf">目的论 · 朝向虚构的最终目的</span></li>
+          <li><span class="leaf">主观主义 · 不是经验本身,而是对经验的解释</span></li>
+        </ul>
+      </li>
+      <li>
+        <span class="branch">动力机制</span>
+        <ul>
+          <li><span class="leaf">自卑感(健康) ↔ 自卑情结(病态)</span></li>
+          <li><span class="leaf">追求优越 / 追求完善</span></li>
+          <li><span class="leaf">补偿(正向 / 过度 / 负向)</span></li>
+        </ul>
+      </li>
+      <li>
+        <span class="branch">人格结构</span>
+        <ul>
+          <li><span class="leaf">生活风格 = 自我观 + 世界观 + 虚构目的</span></li>
+          <li><span class="leaf">解读路径:早期记忆 + 家庭星座 + 梦</span></li>
+        </ul>
+      </li>
+      <li>
+        <span class="branch">伦理坐标</span>
+        <ul>
+          <li><span class="leaf">社会兴趣 / 共同体感觉</span></li>
+          <li><span class="leaf">三大生活任务:职业 · 友谊 · 爱</span></li>
+          <li><span class="leaf">心理健康 = 在合作中完成生活任务的能力</span></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====================== 三 · 三家比较 ====================== -->
+<section class="chapter" id="compare">
+  <div class="chapter-tag">P A R T &nbsp; 0 3</div>
+  <h2 class="chapter-title">阿德勒 · 弗洛伊德 · 荣格</h2>
+  <p class="chapter-lede">三个人都被尊为"深度心理学"奠基人,却给出了三种几乎完全不同的人性图像。</p>
+
+  <p>下表从八个维度比较三人的根本立场。需要提醒:任何这种压缩式的比较都难免简化——尤其是荣格与阿德勒晚期都对自己早期立场作过显著修正。表格之后将做更细致的辨析。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>比较维度</th>
+          <th class="col-adler">阿德勒 · 个体心理学</th>
+          <th class="col-freud">弗洛伊德 · 精神分析</th>
+          <th class="col-jung">荣格 · 分析心理学</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>对人性的基本看法</td>
+          <td>人是<strong>不可分割的整体</strong>,主动朝向目标的社会存在</td>
+          <td>人受<strong>本能驱动</strong>,在文明与欲望间冲突的生物</td>
+          <td>人是追求<strong>整全(自性)</strong>的、连接个人与集体的精神存在</td>
+        </tr>
+        <tr>
+          <td>心理动力来源</td>
+          <td><strong>追求优越 / 完善</strong>;克服自卑</td>
+          <td><strong>力比多</strong>(性本能为主);后期增加死本能</td>
+          <td>更广义的<strong>心理能量</strong>;追求自性化</td>
+        </tr>
+        <tr>
+          <td>潜意识的地位</td>
+          <td>承认其存在,但<strong>弱化其角色</strong>;意识与无意识统一服务于生活风格</td>
+          <td><strong>核心舞台</strong>:压抑、防御、症状形成均在此发生</td>
+          <td>分为<strong>个人无意识 + 集体无意识</strong>(原型、阿尼玛、阴影等)</td>
+        </tr>
+        <tr>
+          <td>童年经验的作用</td>
+          <td>重要,但<strong>不决定</strong>。重要的是孩子<em>如何解释</em>这些经验</td>
+          <td><strong>决定性</strong>:性心理发展阶段(口/肛/性器期等)塑造一生</td>
+          <td>重要,但<strong>原型与神话</strong>更深;童年经验是原型显现的契机</td>
+        </tr>
+        <tr>
+          <td>个体与社会的关系</td>
+          <td>社会性<strong>先于</strong>个体性;心理健康 = 共同体感觉</td>
+          <td>个体与社会<strong>本质对立</strong>(《文明及其不满》)</td>
+          <td>个体最终通过<strong>原型与文化</strong>与人类整体相连</td>
+        </tr>
+        <tr>
+          <td>人格形成机制</td>
+          <td>生活风格(4—6岁形成)+ 主观解释 + 虚构目的</td>
+          <td>本我/自我/超我结构;早期性心理冲突 + 防御机制</td>
+          <td>情结 + 原型 + 性格类型(内/外向 × 思维/情感/感觉/直觉)</td>
+        </tr>
+        <tr>
+          <td>治疗目标与方法</td>
+          <td><strong>重建勇气与社会兴趣</strong>;鼓励、生活风格分析、教育</td>
+          <td><strong>使无意识意识化</strong>;自由联想、梦的解析、移情分析</td>
+          <td><strong>个体化(自性化)</strong>;意象分析、积极想象、梦的象征解读</td>
+        </tr>
+        <tr>
+          <td>主要影响领域</td>
+          <td>教育、家庭治疗、人本主义心理学、积极心理学、自助运动</td>
+          <td>临床精神分析、文学批评、文化理论、电影研究</td>
+          <td>分析心理学、文化人类学、神话学、艺术与宗教研究</td>
+        </tr>
+        <tr>
+          <td>主要批评</td>
+          <td>概念偏向<em>常识化、规范化</em>;对深层无意识研究不足</td>
+          <td>泛性论、决定论;经验证据不足;父权偏见</td>
+          <td>原型概念<em>难以证伪</em>;晚期带神秘主义色彩</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3.1 阿德勒与弗洛伊德的核心分歧</h3>
+  <p>两人的分歧远不止"性 vs 权力"这种坊间常见的概括。其背后是<strong>三组根本性的哲学转向</strong>:</p>
+  <ol>
+    <li><strong>从"<em>因为</em>"到"<em>为了</em>"</strong> —— 弗洛伊德追问行为的<em>原因</em>(童年压抑、固着),阿德勒追问行为的<em>目的</em>(虚构最终目标)。同一个症状,在弗洛伊德眼里是过去的回响,在阿德勒眼里是当下的工具。</li>
+    <li><strong>从"<em>分裂的人</em>"到"<em>整一的人</em>"</strong> —— 弗洛伊德的人是被本我、自我、超我撕扯的战场;阿德勒拒绝这种内部分裂,坚持"人是不可分割的整体"。</li>
+    <li><strong>从"<em>个体对抗社会</em>"到"<em>个体在社会中实现</em>"</strong> —— 弗洛伊德的《文明及其不满》认为文明是对欲望的压抑;阿德勒则把社会视为人格成熟的<em>必要条件</em>,而非敌人。</li>
+  </ol>
+  <p>简而言之:弗洛伊德把人<strong>向内、向下、向过去</strong>挖掘;阿德勒把人<strong>向外、向前、向他人</strong>展开。这是对人性两种几乎相反的想象。</p>
+
+  <h3>3.2 阿德勒与荣格:近邻而非同道</h3>
+  <p>阿德勒和荣格常被并列为"两位与弗洛伊德决裂的弟子",但这一描述对两人都不公允——他们的取向其实<em>南辕北辙</em>:</p>
+  <div class="compare-grid">
+    <div class="compare-col left">
+      <h4>阿德勒</h4>
+      <div class="meta">个体心理学 · 走向社会与他人</div>
+      <ul>
+        <li>面向<em>清醒的</em>意识与日常行为</li>
+        <li>关注<em>横向的</em>社会关系与生活任务</li>
+        <li>以<em>常识语言</em>讲心理学,服务于教育与公共生活</li>
+        <li>强调<strong>勇气、合作、贡献</strong></li>
+        <li>气质上趋于<em>启蒙—社会民主</em></li>
+      </ul>
+    </div>
+    <div class="compare-col right">
+      <h4>荣 格</h4>
+      <div class="meta">分析心理学 · 走向象征与神话</div>
+      <ul>
+        <li>面向<em>更深的</em>无意识与原型世界</li>
+        <li>关注<em>纵向的</em>个人与人类集体精神的连接</li>
+        <li>以<em>象征语言</em>讲心理学,服务于个人灵性探索</li>
+        <li>强调<strong>整合、意义、自性化</strong></li>
+        <li>气质上趋于<em>浪漫—神秘主义</em></li>
+      </ul>
+    </div>
+  </div>
+  <p>有趣的<em>共通点</em>是:两人都拒绝弗洛伊德的泛性论,都看到了人对"<strong>意义</strong>"的根本需求,也都强调治疗中<em>来访者主体性</em>的重要。但他们对"意义"的理解几乎相反——阿德勒在<strong>与他人合作的此岸</strong>找到意义,荣格在<strong>与神话原型的彼岸</strong>找到意义。</p>
+
+  <h3>3.3 阿德勒理论在当代的意义</h3>
+  <p>必须坦率指出:在20世纪精神分析的"正史"中,阿德勒一度被边缘化——他被认为"太常识""太道德""太教育学"。然而正是这些被诟病的特征,使他在今天意外地拥有了最广泛的<em>潜在影响</em>:</p>
+  <ul>
+    <li><strong>人本主义心理学</strong>(罗杰斯、马斯洛)对"自我实现"与"成长动机"的重视,可视为阿德勒"追求完善"的延续;</li>
+    <li><strong>认知行为疗法(CBT)</strong>关注<em>当下的认知与行为</em>而非童年潜意识,这与阿德勒的目的论几乎是同一血脉;</li>
+    <li><strong>积极心理学</strong>(塞利格曼)强调贡献、连接、福祉,与"社会兴趣"高度同构;</li>
+    <li><strong>家庭治疗、儿童教育、亲职教育</strong>领域,几乎在每一个细节上都能找到阿德勒的身影——德雷克斯(Dreikurs)的《孩子:挑战》、简·尼尔森的"正面管教"都是直接的传承;</li>
+    <li>大众层面的<strong>自助文学</strong>从戴尔·卡内基到《被讨厌的勇气》,几乎构成了阿德勒思想最广泛的"通俗化"传播链。</li>
+  </ul>
+  <blockquote>
+    阿德勒一度从学术心理学的舞台中央退场,却悄无声息地走进了<strong>每一个普通家庭的客厅</strong>。
+  </blockquote>
+</section>
+
+<!-- ====================== 四 · 本书框架 ====================== -->
+<section class="chapter" id="frame">
+  <div class="chapter-tag">P A R T &nbsp; 0 4</div>
+  <h2 class="chapter-title">《理解人性》的逻辑框架</h2>
+  <p class="chapter-lede">这是一本写给普通人的"看人之书"——它的结构,本身就是阿德勒人性观的具体呈现。</p>
+
+  <h3>4.1 全书的根本问题意识</h3>
+  <p>阿德勒在序言中给出了一个朴素却极其重要的设问:<strong>为什么有些人善于与人相处、生活和谐,而另一些人却在每一段关系中重复同样的失败?</strong></p>
+  <p>他认为答案不在于运气或命运,而在于人是否<em>看懂了人性</em>——既看懂自己的,也看懂他人的。本书因此不是为了培养专家,而是为了让<strong>父母、教师、邻人、伴侣</strong>这些普通人,在日常生活里成为更清醒、更善意、更有合作能力的人。</p>
+
+  <div class="callout">
+    <div class="label">关于版本</div>
+    <p>《理解人性》英译本与中译本通行结构略有差异。德文原版与最常见的英文Wolfe译本采用"<strong>两编结构</strong>":</p>
+    <p>· <strong>第一编 · 人的行为</strong>(人性的一般规律)</p>
+    <p>· <strong>第二编 · 性格学</strong>(具体的性格类型)</p>
+    <p>本报告依此结构梳理。</p>
+  </div>
+
+  <h3>4.2 全书逻辑展开路径</h3>
+  <div class="mindmap">
+    <div class="mindmap-root">理 解 人 性 · 全 书 结 构</div>
+    <ul>
+      <li>
+        <span class="branch">第一编 · 人的行为</span>
+        <ul>
+          <li><span class="leaf">心灵的来源 · 人为什么需要心灵 = 因为生活在社会中</span></li>
+          <li><span class="leaf">心灵的社会性 · 真理是社会真理,逻辑是合作逻辑</span></li>
+          <li><span class="leaf">儿童与社会 · 孩子如何在最初的家庭中"学会处人"</span></li>
+          <li><span class="leaf">外部世界的印象 · 主观认知如何塑造经验</span></li>
+          <li><span class="leaf">自卑感与权力欲 · 一切发展的发动机</span></li>
+          <li><span class="leaf">为生活做准备 · 玩耍、注意、记忆、想象、梦</span></li>
+          <li><span class="leaf">两性关系 · 男性气质的偏见(阿德勒最早期的女性主义批判)</span></li>
+        </ul>
+      </li>
+      <li>
+        <span class="branch">第二编 · 性格学</span>
+        <ul>
+          <li><span class="leaf">性格的本质与起源:性格是为人生目标服务的工具,而非天赋</span></li>
+          <li><span class="leaf">攻击型性格特征 · 虚荣、嫉妒、贪婪、仇恨</span></li>
+          <li><span class="leaf">非攻击型性格特征 · 隐遁、焦虑、怯懦、未驯化的本能</span></li>
+          <li><span class="leaf">情感与情绪 · 愤怒、悲伤、害羞 · 都服务于具体目的</span></li>
+          <li><span class="leaf">教育的总论 · 我们应当如何培养未来的合作者</span></li>
+        </ul>
+      </li>
+      <li>
+        <span class="branch">附录(部分版本)</span>
+        <ul>
+          <li><span class="leaf">教育的一般原则、犯罪心理、神经症概述等</span></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <h3>4.3 各部分的核心论点</h3>
+
+  <div class="collapsible">
+    <div class="collapsible-header">
+      <span>第一编 · 人的行为(章节摘要)</span>
+      <span class="collapsible-icon">▼</span>
+    </div>
+    <div class="collapsible-body">
+      <h4>① 心灵的本质</h4>
+      <p>阿德勒以一个非常达尔文式的视角开头:<em>只有需要移动并且面对环境的有机体,才需要心灵。</em>植物不需要心灵。心灵的根本功能是<strong>预测和应对</strong>,是为了"<em>合作地存活</em>"。这一开篇从一开始就奠定了本书的<strong>社会性基调</strong>。</p>
+
+      <h4>② 心灵的社会性</h4>
+      <p>逻辑、语言、推理本身都不是个人的工具——它们是<strong>共同体协议的产物</strong>。"理性"意味着<em>可被他人理解</em>。一个人越是孤立,他的"逻辑"就越成为<em>私人逻辑</em>(private logic)——这是神经症最早的影子。</p>
+
+      <h4>③ 儿童与社会</h4>
+      <p>孩子最初要解决的问题是:"<em>在这个家里,我是谁?</em>"——他必须找到一种方式获得归属感。一切人格都是这个最初问题的<strong>解决方案的延伸</strong>。被宠爱、被忽视、受虐的孩子,会发展出三种不同但都偏离合作的"私人方案"。</p>
+
+      <h4>④ 自卑感与权力欲</h4>
+      <p>阿德勒在本章给出本书最有名的论点之一:<em>所有儿童都从自卑感出发</em>。健康的孩子把它转化为对世界的兴趣;受挫的孩子把它转化为对权力的渴求。<strong>权力欲不是自卑的对立面,而是它的伪装。</strong></p>
+
+      <h4>⑤ 两性关系</h4>
+      <p>本章在1927年写作的语境下尤为可贵。阿德勒明确批评他所处的社会中"<strong>男性气质的崇拜</strong>(masculine protest)"——他指出这是文化构建,而非自然秩序;并坦率指出"被低估的女性"与"被过分要求的男性"都是这一构建的受害者。这是早期心理学中最有性别意识的章节之一。</p>
+    </div>
+  </div>
+
+  <div class="collapsible">
+    <div class="collapsible-header">
+      <span>第二编 · 性格学(章节摘要)</span>
+      <span class="collapsible-icon">▼</span>
+    </div>
+    <div class="collapsible-body">
+      <h4>① 性格不是天赋,而是工具</h4>
+      <p>这是第二编最颠覆性的命题。阿德勒拒绝任何把性格视为"先天禀赋"的说法。<strong>性格是一个人为了实现其虚构最终目的而<em>选择并维持</em>的一组习惯性反应。</strong>嫉妒之人,是因为嫉妒"对他有用";胆怯之人,是因为胆怯让他可以回避任务。</p>
+
+      <h4>② 攻击型性格</h4>
+      <p>虚荣、嫉妒、贪婪、仇恨——这些性格的共同点是<em>把他人视为对手或工具</em>,试图通过压低或占有他人来抬高自己。它们都是<strong>追求优越</strong>的扭曲形式。</p>
+
+      <h4>③ 非攻击型性格</h4>
+      <p>隐遁、焦虑、怯懦——这些性格看似"温和无害",但其内核同样是<em>逃避合作</em>。"我做不到"是它们最常见的口号。阿德勒尖锐指出:<strong>这是一种通过示弱获得豁免权的策略。</strong></p>
+
+      <h4>④ 情绪也是工具</h4>
+      <p>阿德勒提出一个对当代读者依然震撼的看法:<strong>愤怒、悲伤、嫉妒不是被"激起"的,而是被"调用"的。</strong>它们是为了在某个关系中达到某个目的而<em>被动员的资源</em>。这是其目的论最锐利的临床应用,也是《被讨厌的勇气》中"愤怒被造出"那个著名例子的直接源头。</p>
+
+      <h4>⑤ 教育与合作</h4>
+      <p>书的尾章回到教育——这是阿德勒一生的实践阵地。他指出教育不是知识的灌输,而是<strong>合作能力的培养</strong>。一个家庭、一所学校,如果不能让孩子学会"对他人有用",就培养不出健康的人。</p>
+    </div>
+  </div>
+
+  <h3>4.4 全书最值得关注的洞见</h3>
+  <div class="concept-grid">
+    <div class="concept-card" data-tone="sage">
+      <div class="num">洞 见 一</div>
+      <h4>"人格 = 一组习惯,服务于一个目的"</h4>
+      <p>把性格从"我天生如此"的命运,改写为"我选择如此,因为它对我有用"——这是阿德勒为现代人留下的最珍贵的<em>自由空间</em>。</p>
+    </div>
+    <div class="concept-card" data-tone="rose">
+      <div class="num">洞 见 二</div>
+      <h4>"私人逻辑"是神经症的语法</h4>
+      <p>当一个人开始用只有他自己能听懂的逻辑解释世界,他就开始与他人脱节。重新学会"公共逻辑",就是重新学会爱。</p>
+    </div>
+    <div class="concept-card" data-tone="blue">
+      <div class="num">洞 见 三</div>
+      <h4>情绪是被"使用"的</h4>
+      <p>每一次愤怒都有它要去说服或制服的对象;每一次悲伤都有它要去召唤或惩罚的他者。看清这一点,情绪就不再是命运。</p>
+    </div>
+    <div class="concept-card" data-tone="sand">
+      <div class="num">洞 见 四</div>
+      <h4>勇气是一切心理健康的核心</h4>
+      <p>阿德勒最终把心理健康归结为一种朴素的能力——<em>面对生活任务的勇气</em>。这一表述质朴却深远。</p>
+    </div>
+    <div class="concept-card" data-tone="plum">
+      <div class="num">洞 见 五</div>
+      <h4>合作是文明的"心理基础设施"</h4>
+      <p>阿德勒比任何同时代心理学家都更早地把"<em>能否合作</em>"作为衡量人格的核心指标——这一立场在算法时代尤显切题。</p>
+    </div>
+    <div class="concept-card" data-tone="sage">
+      <div class="num">洞 见 六</div>
+      <h4>对女性处境的早期反思</h4>
+      <p>"masculine protest"概念是1920年代心理学难得的性别批判,虽其表述今日看来不无时代痕迹,但意识本身已属罕见。</p>
+    </div>
+  </div>
+
+  <h3>4.5 时代局限与理论局限</h3>
+  <p>客观地评估《理解人性》,必须看到它的<em>时代标记</em>:</p>
+  <ul>
+    <li><strong>表述的常识化</strong>——为通俗讲座写就,有时把复杂的临床现象处理得过于干净。一些归因(如"被宠坏的孩子必如此")显得过于绝对。</li>
+    <li><strong>家庭排行的概括化</strong>——20世纪后半叶的实证研究表明,出生顺序对人格的统计影响远比阿德勒预设的小;但<em>主观解释</em>这一层依然被广泛接受。</li>
+    <li><strong>对集体无意识与生物维度的轻视</strong>——比起荣格,阿德勒可能<em>过度</em>把人性归于社会构建。</li>
+    <li><strong>对结构性社会问题的不充分讨论</strong>——他重视社会兴趣,却较少深入分析阶级、性别、种族<em>结构性压迫</em>对个体心理的形塑。</li>
+    <li><strong>"社会兴趣"概念的边界模糊</strong>——既是描述性的(共同体感觉),也是规范性的(应当如此),界限有时不清。</li>
+  </ul>
+  <p>但这些局限,绝大多数是"<em>时代背景</em>"而非"<em>致命缺陷</em>"。阿德勒为大众写作的勇气、把心理学从沙发请到课堂的姿态、以及他对"合作的人性"始终如一的坚持,使本书在今天读来仍有惊人的<em>新鲜感</em>。</p>
+</section>
+
+<!-- ====================== 五 · 核心观点提炼 ====================== -->
+<section class="chapter" id="insight">
+  <div class="chapter-tag">P A R T &nbsp; 0 5</div>
+  <h2 class="chapter-title">核心观点 · 十二条提炼</h2>
+  <p class="chapter-lede">把整本书凝缩为最值得带走的十二句话——可以作为反复回味的口袋清单。</p>
+
+  <div class="concept-grid">
+    <div class="concept-card" data-tone="sage">
+      <div class="num">0 1</div>
+      <h4>人是不可分割的整体</h4>
+      <p>把人切成意识/无意识、本能/理性的做法,会错过那个真实的、走在路上的人。</p>
+    </div>
+    <div class="concept-card" data-tone="rose">
+      <div class="num">0 2</div>
+      <h4>所有行为都朝向一个目的</h4>
+      <p>真正的问题不是"为什么会这样",而是"<em>为了什么</em>而这样"。</p>
+    </div>
+    <div class="concept-card" data-tone="blue">
+      <div class="num">0 3</div>
+      <h4>自卑是普遍的、健康的</h4>
+      <p>它是发动机,不是疾病。逃避它才会让它变成情结。</p>
+    </div>
+    <div class="concept-card" data-tone="sand">
+      <div class="num">0 4</div>
+      <h4>追求优越就是追求完善</h4>
+      <p>不是要踩在别人头上,而是要在<em>对他人有用的方向上</em>不断向上。</p>
+    </div>
+    <div class="concept-card" data-tone="plum">
+      <div class="num">0 5</div>
+      <h4>生活风格是 4—6 岁定下的"心灵地图"</h4>
+      <p>它不是命运,但是惯性。看清它,就有了改变它的可能。</p>
+    </div>
+    <div class="concept-card" data-tone="sage">
+      <div class="num">0 6</div>
+      <h4>每个人都被一个虚构目标牵引</h4>
+      <p>"我必须永远赢""我必须永远被爱"——这些北极星式的命题,塑造了你看见的整个世界。</p>
+    </div>
+    <div class="concept-card" data-tone="rose">
+      <div class="num">0 7</div>
+      <h4>共同体感觉是心理健康的标尺</h4>
+      <p>不能贡献、不能合作、不能感到归属的人,不可能真正幸福。</p>
+    </div>
+    <div class="concept-card" data-tone="blue">
+      <div class="num">0 8</div>
+      <h4>三大生活任务无法独自完成</h4>
+      <p>职业、友谊、爱——它们都是合作的考场。</p>
+    </div>
+    <div class="concept-card" data-tone="sand">
+      <div class="num">0 9</div>
+      <h4>性格是工具,不是天赋</h4>
+      <p>嫉妒、胆怯、控制欲都"对你有用",所以你才保留着它们。</p>
+    </div>
+    <div class="concept-card" data-tone="plum">
+      <div class="num">1 0</div>
+      <h4>情绪是被调用的资源</h4>
+      <p>你的愤怒在向谁说话?你的悲伤在召唤什么?——目的论的关键提问。</p>
+    </div>
+    <div class="concept-card" data-tone="sage">
+      <div class="num">1 1</div>
+      <h4>问题的解决在"勇气"</h4>
+      <p>所有神经症都是逃避;所有治愈都是再一次走向他人的勇气。</p>
+    </div>
+    <div class="concept-card" data-tone="rose">
+      <div class="num">1 2</div>
+      <h4>教育是培养合作者的艺术</h4>
+      <p>不是培养"成功者",而是培养"能与人合作、对世界有用"的孩子。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 六 · 与《被讨厌的勇气》互文 ====================== -->
+<section class="chapter" id="kishimi">
+  <div class="chapter-tag">P A R T &nbsp; 0 6</div>
+  <h2 class="chapter-title">与《被讨厌的勇气》互文分析</h2>
+  <p class="chapter-lede">岸见一郎与古贺史健 2013 年的这本对话录,把一位被遗忘半个世纪的奥地利心理学家,送上了亚洲读者的床头柜。</p>
+
+  <h3>6.1 一本对话录如何"重启"阿德勒</h3>
+  <p>《被讨厌的勇气》并非阿德勒原著,而是日本哲学家<strong>岸见一郎</strong>对阿德勒思想的<em>哲学化、生活化</em>解读,并由作家<strong>古贺史健</strong>以"青年与哲人"的对话体重新组织。它的成功在亚洲是现象级的——但它的成功也带来了<em>误解</em>:许多读者以为他们读的就是"阿德勒本人"。</p>
+  <p>把两本书并置阅读的价值,不在于评判优劣,而在于看清:<strong>阿德勒在不同时代、不同读者群中,被呈现出怎样不同的面孔。</strong></p>
+
+  <h3>6.2 双书对照</h3>
+  <div class="compare-grid">
+    <div class="compare-col left">
+      <h4>《理解人性》(1927)</h4>
+      <div class="meta">阿德勒 · 维也纳人民学院讲稿</div>
+      <ul>
+        <li><strong>体裁</strong>:讲座结集,系统论述</li>
+        <li><strong>读者</strong>:战后维也纳的普通公众</li>
+        <li><strong>问题意识</strong>:战后社会如何重建合作能力</li>
+        <li><strong>语气</strong>:观察、分析、临床式</li>
+        <li><strong>关键词重点</strong>:自卑感、补偿、生活风格、共同体感觉</li>
+        <li><strong>方法论</strong>:理论 + 大量临床案例</li>
+        <li><strong>姿态</strong>:从外部观察人</li>
+      </ul>
+    </div>
+    <div class="compare-col right">
+      <h4>《被讨厌的勇气》(2013)</h4>
+      <div class="meta">岸见一郎 · 古贺史健 · 对话体</div>
+      <ul>
+        <li><strong>体裁</strong>:苏格拉底式对话,五夜五场</li>
+        <li><strong>读者</strong>:21世纪东亚都市青年</li>
+        <li><strong>问题意识</strong>:被关系与评价压垮的个体如何获得自由</li>
+        <li><strong>语气</strong>:辩论、说服、咨询式</li>
+        <li><strong>关键词重点</strong>:课题分离、目的论、共同体感觉、"如其所是"</li>
+        <li><strong>方法论</strong>:哲学论辩 + 生活情境</li>
+        <li><strong>姿态</strong>:从内部劝服人</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>6.3 概念对应表</h3>
+  <p>下表呈现阿德勒原著中的概念在《被讨厌的勇气》中的对应表达。可以看到:几乎每一个核心概念都被重新命名、重新着色,以适应当代读者的语境。</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>核心概念</th>
+          <th class="col-adler">《理解人性》中的表述</th>
+          <th class="col-jung">《被讨厌的勇气》中的表述</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>目的论</td>
+          <td>所有行为朝向"虚构的最终目的";情绪也是为目的服务的</td>
+          <td>"愤怒是被造出来的"——把目的论包装为震撼的对话桥段</td>
+        </tr>
+        <tr>
+          <td>自卑感</td>
+          <td>普遍的、健康的发动机;<em>自卑情结</em>才是病态</td>
+          <td>区分"自卑感"与"自卑情结";突出"自卑情结是借口"</td>
+        </tr>
+        <tr>
+          <td>追求优越</td>
+          <td>追求完善 / 从负到正的本能</td>
+          <td>更柔和地表述为"追求向前一步"</td>
+        </tr>
+        <tr>
+          <td>生活风格</td>
+          <td>4—6岁形成的统一心灵结构</td>
+          <td>翻译为"<strong>生活方式</strong>",并强调"现在仍可重新选择"</td>
+        </tr>
+        <tr>
+          <td>共同体感觉</td>
+          <td>归属 + 共情 + 贡献,扩展至全人类</td>
+          <td>同名概念,加重对"<em>归属感来自贡献</em>"的强调</td>
+        </tr>
+        <tr>
+          <td>三大生活任务</td>
+          <td>职业、友谊、爱(原文)</td>
+          <td>引用 "工作课题、交友课题、爱的课题",并由此引出"课题分离"</td>
+        </tr>
+        <tr>
+          <td>课题分离</td>
+          <td>原著中无完全对应概念,但其原型在"自由 vs 干涉""不替他人决定"等讨论中</td>
+          <td>被<strong>明确化、命名化</strong>:"这是谁的课题?"成为标志性方法</td>
+        </tr>
+        <tr>
+          <td>勇气</td>
+          <td>面对生活任务的能力(常用 <em>Mut</em>)</td>
+          <td>书名核心,扩展为"被讨厌的勇气""平凡的勇气"等多重表述</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>6.4 一致性:两本书共同的内核</h3>
+  <ul>
+    <li><strong>目的论的人性观</strong>——人不是被过去推着走,而是被未来的目标拉着走;</li>
+    <li><strong>关系的优先性</strong>——"一切烦恼都是人际关系的烦恼";</li>
+    <li><strong>主观解释优先于客观经验</strong>——重要的不是发生了什么,而是你怎么理解;</li>
+    <li><strong>共同体感觉作为伦理顶点</strong>——幸福 = 贡献感 + 归属感;</li>
+    <li><strong>变革的可能性</strong>——人在任何时刻都拥有重新选择的自由(对应原著"勇气")。</li>
+  </ul>
+
+  <h3>6.5 差异:为什么读完两本书的感觉如此不同</h3>
+  <ol>
+    <li><strong>表达姿态</strong> · 阿德勒是<em>观察家</em>,在为读者描绘"<em>人性的解剖图</em>";岸见是<em>对话者</em>,在向读者发出"<em>人生的邀请函</em>"。前者节制,后者激情。</li>
+    <li><strong>问题对象</strong> · 阿德勒面对的是1920年代欧洲<em>社会层面</em>的合作问题;岸见面对的是当代东亚<em>个体层面</em>的存在焦虑。同样的概念,被装进了不同的容器。</li>
+    <li><strong>"课题分离"的发明</strong> · 这是《被讨厌的勇气》最有力的"<strong>概念创造</strong>"。阿德勒原著中并没有这个明确名词——它是岸见在阿德勒思想内部提炼出的<em>实践工具</em>。它有效,但也常被读者误用为"<em>对他人冷漠的合理化</em>"。这一点必须警惕。</li>
+    <li><strong>临床深度的取舍</strong> · 《理解人性》保有大量真实病例与教育现场;《被讨厌的勇气》则把案例高度<em>抽象化</em>为对话情境。前者厚重,后者轻盈;前者需要耐心,后者要求被说服。</li>
+    <li><strong>哲学色彩的浓淡</strong> · 岸见本职是哲学家,因此把阿德勒嫁接到了康德、苏格拉底乃至佛教的话语之中。这增加了思想的回响,也带来了<em>"过度哲学化"</em>的风险——某些段落的"自由"已经不全然是阿德勒的语义。</li>
+  </ol>
+
+  <h3>6.6 这种差异如何影响读者的理解</h3>
+  <div class="callout">
+    <div class="label">提 示</div>
+    <p><strong>从《被讨厌的勇气》进入,容易把阿德勒读成"个人主义的解放神学"</strong>——以为"课题分离"就是"管好自己别管别人"。但回到《理解人性》,你会发现阿德勒的真正重心始终在<em>合作</em>:课题分离不是为了切断关系,而是为了让关系成为<em>真正自由的合作</em>。</p>
+    <p><strong>从《理解人性》进入,容易把阿德勒读成"温和的社会教育家"</strong>——以为他的目标就是"做个对社会有用的好人"。但回到《被讨厌的勇气》,你会发现阿德勒理论中那种<em>对自由意志的极端肯定</em>——人在任何时刻都可以重新选择——同样是它的真心。</p>
+    <p>两本书互为补足:一本提供<strong>结构与背景</strong>,一本提供<strong>姿态与勇气</strong>。理想的阅读顺序,或许是先读《被讨厌的勇气》获得入口,再读《理解人性》获得深度,最后再回头读《被讨厌的勇气》——你会发现它的每一个比喻都有了具体的临床根基。</p>
+  </div>
+</section>
+
+<!-- ====================== 七 · 当代启示与批判性反思 ====================== -->
+<section class="chapter" id="reflect">
+  <div class="chapter-tag">P A R T &nbsp; 0 7</div>
+  <h2 class="chapter-title">当代启示与批判性反思</h2>
+  <p class="chapter-lede">一百年过去,阿德勒说过的话,在每一代年轻人身上都仿佛刚被说出。</p>
+
+  <h3>7.1 对原子化时代的回应</h3>
+  <p>当代东亚都市的青年,普遍承受着一种特殊的痛苦——<strong>"过度连接的孤独"</strong>。他们的社交媒体好友数以百计,却没有可以求助的对象;他们随时可被联系,却觉得没有真正的归属。</p>
+  <p>阿德勒的"<em>社会兴趣</em>"在此显出它的当代价值——它提示我们:连接不等于关系,关系不等于合作,合作才是归属感的真正来源。<strong>归属不是被他人接受,而是为他人有用。</strong></p>
+
+  <h3>7.2 对"原生家庭叙事"的解毒</h3>
+  <p>近年来,"原生家庭决定论"在中文社交媒体上几近泛滥——这是一种简化版的<em>弗洛伊德式归因</em>。阿德勒并不否认童年的塑形作用,但他坚持:<strong>童年提供素材,但每个人是自己人生的解释者</strong>。</p>
+  <blockquote>
+    "决定我们的不是经验本身,而是我们赋予经验的意义。"
+    <span class="src">—— 阿德勒</span>
+  </blockquote>
+  <p>这一立场在心理咨询的实践中,意味着把"<em>受害者位置</em>"温和地、坚定地<em>归还为主体位置</em>。这并不是否定创伤,而是把咨询的重心从"哭诉过去"转向"重建勇气"。</p>
+
+  <h3>7.3 对"成功学"与"鸡汤"的区分</h3>
+  <p>阿德勒思想常被市面上的成功学借用,但两者有<strong>根本差别</strong>:</p>
+  <ul>
+    <li>成功学说"<em>你可以变得更厉害</em>";阿德勒说"<em>你可以变得更有用</em>"。</li>
+    <li>成功学的"优越"是<em>压倒他人</em>;阿德勒的"优越"是<em>克服自卑、走向他人</em>。</li>
+    <li>成功学服务于<em>个人成就</em>;阿德勒服务于<em>共同体的福祉</em>。</li>
+  </ul>
+  <p>这一区分对当代读者尤为重要——避免把阿德勒读成又一种"自我管理学"。</p>
+
+  <h3>7.4 批判性反思:阿德勒不能解决的问题</h3>
+  <p>负责任地阅读阿德勒,也要看清他的<em>盲点</em>:</p>
+  <ol>
+    <li><strong>过度依赖个体能动性</strong>——阿德勒强调"<em>无论如何你都可以选择</em>",但这一假设在<em>结构性压迫</em>(贫困、性别歧视、系统性暴力)面前显得脆弱。把所有问题归于"勇气不足",有时是另一种<em>受害者归责</em>。</li>
+    <li><strong>"健康"标准的规范化风险</strong>——把"能合作、能贡献、能融入共同体"作为心理健康的标准,在某些语境下可能压抑对<em>不合理共同体的合理反抗</em>。</li>
+    <li><strong>对深层精神现象的简化</strong>——比起荣格,阿德勒可能<em>低估</em>了那些无法用社会逻辑解释的精神经验(梦的象征、宗教体验、艺术冲动)。</li>
+    <li><strong>"目的论"的滥用风险</strong>——把每一种情绪都解释为"被使用",在咨询中是有力的工具,在生活中过度运用却可能变成<em>对他人苦难的冷漠</em>("你的悲伤不过是为了……")。</li>
+  </ol>
+
+  <h3>7.5 它今天对我们的最重要提醒</h3>
+  <div class="callout">
+    <div class="label">写 给 当 代 读 者</div>
+    <p><strong>第一,你不是被过去定义的。</strong>过去提供了素材,但意义由你赋予。</p>
+    <p><strong>第二,你的痛苦多半与他人有关,你的疗愈也必经由他人。</strong>不要在退缩中寻找自由——那只是更深的孤独。</p>
+    <p><strong>第三,幸福不是被爱,而是有用。</strong>阿德勒最反直觉、却最经得起检验的洞见。</p>
+    <p><strong>第四,改变只需要一种东西——勇气。</strong>不是天赋,不是机遇,只是一个人愿意再向他人迈出一步的勇气。</p>
+  </div>
+</section>
+
+<!-- ====================== 八 · 结语 ====================== -->
+<section class="chapter" id="epilogue">
+  <div class="chapter-tag">E P I L O G U E</div>
+  <div class="epilogue">
+    <h2>结 语 · 重新走向他人的勇气</h2>
+    <blockquote>
+      理解人性的目的,不是为了识破谁,而是为了再一次温柔地走向他。
+    </blockquote>
+    <p style="max-width:600px;margin:24px auto 0;color:var(--ink-soft);font-size:15px;line-height:2;">
+      阿德勒留给二十一世纪的礼物,也许不是某个具体的概念,而是一种<strong>看人的方式</strong>——
+      不把人看作过去的产物,而看作正在朝向某个未来的、可以选择的、不可分割的整体。
+      在一个鼓励人们彼此竞争、彼此审视、彼此疏离的时代,
+      他温和但坚定地提醒我们:<em>所有的烦恼都是人际关系的烦恼,所有的幸福也是。</em>
+      合上《理解人性》最后一页时,你会发现,这本书最重要的对象,
+      不是别人,而是镜子里那个一直试图看清自己、也试图被理解的人。
+    </p>
+  </div>
+</section>
+
+<!-- ====================== 参考文献 ====================== -->
+<section class="chapter" id="refs">
+  <div class="chapter-tag">R E F E R E N C E S</div>
+  <h2 class="chapter-title">参考资料与延伸阅读</h2>
+  <p class="chapter-lede">报告中史实与概念的主要参照来源,供进一步阅读使用。</p>
+
+  <div class="refs">
+    <h4 style="margin-top:0">原典与一手著作</h4>
+    <ol>
+      <li>Adler, A. (1927/1992). <em>Understanding Human Nature</em>. Trans. Colin Brett. Oxford: Oneworld Publications. — <a href="https://archive.org/details/understandinghum00adlerich" target="_blank" rel="noopener">archive.org 全文</a></li>
+      <li>Adler, A. (1907). <em>Study of Organ Inferiority and Its Psychical Compensation</em>.</li>
+      <li>Adler, A. (1912). <em>The Neurotic Constitution</em>(《神经质性格》).</li>
+      <li>Adler, A. (1931). <em>What Life Should Mean to You</em>(《自卑与超越》中译本对应原著).</li>
+    </ol>
+
+    <h4>权威传记与研究</h4>
+    <ol>
+      <li>Hoffman, E. (1994). <em>The Drive for Self: Alfred Adler and the Founding of Individual Psychology</em>. Reading, MA: Addison-Wesley.</li>
+      <li>Ellenberger, H. F. (1970). <em>The Discovery of the Unconscious</em>. New York: Basic Books. — 关于阿德勒、弗洛伊德、荣格关系的经典考据。</li>
+      <li>Ansbacher, H. L. & Ansbacher, R. R. (Eds.) (1956). <em>The Individual Psychology of Alfred Adler</em>. New York: Basic Books.</li>
+    </ol>
+
+    <h4>关于《被讨厌的勇气》</h4>
+    <ol>
+      <li>岸见一郎、古贺史健 (2013). 《被讨厌的勇气》. 渠海霞 译,机械工业出版社.</li>
+      <li>岸见一郎 (1999). 《阿德勒心理学入门》.</li>
+    </ol>
+
+    <h4>当代研究与综述(本报告事实核查参考)</h4>
+    <ol>
+      <li><a href="https://www.simplypsychology.org/alfred-adler.html" target="_blank" rel="noopener">Simply Psychology · Alfred Adler Theory of Individual Psychology</a></li>
+      <li><a href="https://www.simplypsychology.org/jung-vs-adler.html" target="_blank" rel="noopener">Simply Psychology · Jung vs Adler</a></li>
+      <li><a href="https://upseducation.com/comparing-freud-jung-and-adlers-views-on-the-unconscious/" target="_blank" rel="noopener">Comparing Freud, Jung and Adler's Views on the Unconscious</a></li>
+      <li><a href="https://www.positivediscipline.com/articles/gemeinschaftsgefuhl/" target="_blank" rel="noopener">Positive Discipline · Gemeinschaftsgefühl</a></li>
+      <li><a href="https://journalpsyche.org/alfred-adler-personality-theory/" target="_blank" rel="noopener">Journal Psyche · Adler's Personality Theory</a></li>
+      <li><a href="https://webspace.ship.edu/cgboer/adler.html" target="_blank" rel="noopener">C. George Boeree · Personality Theories: Alfred Adler</a></li>
+    </ol>
+
+    <h4>延伸阅读建议</h4>
+    <ol>
+      <li>德雷克斯(Rudolf Dreikurs)《孩子:挑战》—— 阿德勒亲职教育实践的经典续作。</li>
+      <li>简·尼尔森《正面管教》—— 阿德勒—德雷克斯思想体系的当代普及版。</li>
+      <li>欧文·亚隆《存在主义心理治疗》—— 阿德勒"勇气"概念在存在主义传统中的延伸。</li>
+      <li>马斯洛《动机与人格》—— 与"追求完善"概念高度同源的人本主义经典。</li>
+    </ol>
+    <p style="margin-top:14px;color:var(--ink-mute);font-size:13px;">
+      <em>说明:本报告对部分史实(如阿德勒分裂时间、《理解人性》出版年份与讲座来源、儿童指导诊所规模等)采取了较通行的学术叙述。少数细节(如出生顺序的统计有效性等)在学界仍有讨论,文中已做相应提示。</em>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © A D L E R &nbsp; · &nbsp; 个 体 心 理 学 读 书 报 告 &nbsp; · &nbsp; 莫 兰 迪
+</footer>
+
+<!-- ====================== 关键词解释 · 弹层 ====================== -->
+<div class="modal-mask" id="modal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+    <div class="modal-tag" id="modalTag">关 键 词</div>
+    <h3 id="modalTitle">概念</h3>
+    <p id="modalBody">解释</p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   关键词词典
+   ============================================================ */
+const GLOSSARY = {
+  'birth-order': {
+    title: '出生顺序 / 家庭星座',
+    body: '阿德勒指出,孩子在家庭中的位置(独生、长子、次子、中间子、幺子)会形塑出典型的心理模式。但更重要的不是位置本身,而是孩子如何主观解释自己在家庭中的位置——同样是长子,有人发展出责任感,有人发展出嫉妒。'
+  },
+  'organ-inferiority': {
+    title: '器官劣势 / 器官自卑',
+    body: '阿德勒早期(1907)提出的概念:身体某一器官天生较弱时,心灵会通过"补偿"来弥补——如听障的贝多芬成为作曲家、口吃者成为演说家。这是"自卑—补偿—优越"动力学的最初形式。'
+  },
+  'social-interest': {
+    title: '社会兴趣 / 共同体感觉',
+    body: '德文原文 Gemeinschaftsgefühl,直译为"共同体的感觉"。包括三层含义:对共同体的归属感、对他人处境的共情能力、对共同福祉的贡献意愿。在阿德勒看来,它是衡量心理健康的最高标尺——心理疾病几乎都伴随社会兴趣的萎缩。'
+  },
+  'inferiority': {
+    title: '自卑感 vs 自卑情结',
+    body: '自卑感是普遍的、健康的——它是人类一切学习与文明的发动机。自卑情结则是病态的——当一个人不敢面对生活任务,把"我做不到"作为豁免现实的理由时,自卑感凝固为情结。两者必须严格区分。'
+  },
+  'superiority-complex': {
+    title: '优越情结',
+    body: '常见的伪装:不敢面对真实任务的人,通过夸大成就、贬低他人、独断专行来制造虚假的高度。优越情结不是自卑情结的对立面,而是它的反面伪装——本质上仍是逃避。'
+  },
+  'style-of-life': {
+    title: '生活风格(生活方式)',
+    body: '一个人在 4—6 岁前后形成的、统一的"心灵地图",由三部分构成:对自我的认知 + 对世界的认知 + 一个虚构的最终目的。它像一台无声的导航,在背后一致地校准这个人此后所有的选择。在《被讨厌的勇气》中被译作"生活方式"。'
+  }
+};
+
+/* ============================================================
+   关键词点击 → 弹层
+   ============================================================ */
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+const modalClose = document.getElementById('modalClose');
+
+document.querySelectorAll('.keyword').forEach(el=>{
+  el.addEventListener('click',()=>{
+    const k = el.dataset.key;
+    const item = GLOSSARY[k];
+    if(!item) return;
+    modalTitle.textContent = item.title;
+    modalBody.textContent = item.body;
+    modal.classList.add('show');
+  });
+});
+modalClose.addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{
+  if(e.target===modal) modal.classList.remove('show');
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') modal.classList.remove('show');
+});
+
+/* ============================================================
+   折叠 / 展开
+   ============================================================ */
+document.querySelectorAll('.collapsible').forEach(box=>{
+  const header = box.querySelector('.collapsible-header');
+  header.addEventListener('click',()=>box.classList.toggle('open'));
+});
+
+/* ============================================================
+   阅读进度条
+   ============================================================ */
+const progressBar = document.getElementById('progress-bar');
+function updateProgress(){
+  const h = document.documentElement;
+  const total = h.scrollHeight - h.clientHeight;
+  const pct = total>0 ? (h.scrollTop/total)*100 : 0;
+  progressBar.style.width = pct + '%';
+}
+window.addEventListener('scroll',updateProgress,{passive:true});
+window.addEventListener('resize',updateProgress);
+updateProgress();
+
+/* ============================================================
+   导航高亮(顶部 + 侧边)+ 侧边目录在滚出封面后出现
+   ============================================================ */
+const sections = document.querySelectorAll('section.chapter, header.hero');
+const navAnchors = document.querySelectorAll('.topnav-links a, .sidebar-list a');
+const sidebar = document.querySelector('aside.sidebar');
+const hero = document.getElementById('hero');
+
+function setActiveNav(){
+  let cur = '';
+  const offset = 120;
+  sections.forEach(sec=>{
+    const top = sec.getBoundingClientRect().top;
+    if(top - offset <= 0) cur = sec.id;
+  });
+  navAnchors.forEach(a=>{
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+  });
+  // 侧边目录:滚过 hero 后才显现
+  if(sidebar && hero){
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    sidebar.classList.toggle('visible', heroBottom < 80);
+  }
+}
+window.addEventListener('scroll',setActiveNav,{passive:true});
+setActiveNav();
+
+/* ============================================================
+   移动端菜单
+   ============================================================ */
+const menuToggle = document.querySelector('.menu-toggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click',()=>navLinks.classList.remove('open'));
+});
+
+/* ============================================================
+   首屏:展开第一个折叠卡(已默认 .open),其余保持收起
+   ============================================================ */
+</script>
+
+</body>
+</html>
